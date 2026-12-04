@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.redmere/
+playwright-report/
+test-results/
+.supabase/
+supabase/.temp/
+supabase/.branches/.wrangler/
+.claude/

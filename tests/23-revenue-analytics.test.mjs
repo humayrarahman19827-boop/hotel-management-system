@@ -1,0 +1,38 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { fixture } from './db-fixture.mjs'
+
+test('revenue and analytics summaries, with guest photos on staff lists', async t => {
+  const {call, db, guest, other, admin} = await fixture(t)
+  await db.query("update hotel.profiles set photo='https://example.test/a.jpg', name='Photo Guest' where id=$1",[guest])
+  const [{arrive,depart}] = (await db.query("select hotel.today()::text arrive,(hotel.today()+2)::text depart")).rows
+  const [rooms] = await call(null,'availability',{location:'dhaka'})
+  const booking = await call(guest,'create_reservation',{from:arrive,to:depart,branch_id:'dhaka',room_ids:rooms.room_ids.slice(0,1)})
+  assert.equal(booking.guest_photo,'https://example.test/a.jpg')
+  await call(admin,'reservation_admin',{id:booking.id,decision:'confirmed'})
+  await call(guest,'payment_create',{id:booking.id,amount:1000,method:'card'})
+  await call(admin,'payment_create',{id:booking.id,amount:500,method:'cash'})
+  await call(admin,'refund_create',{id:booking.id,amount:100})
+  await assert.rejects(call(other,'revenue_overview',{}),/permission/)
+  const revenue = await call(admin,'revenue_overview',{})
+  assert.equal(revenue.collected,1500)
+  assert.equal(revenue.refunded,100)
+  assert.equal(revenue.daily.length,30)
+  assert.equal(revenue.daily.at(-1).amount,1400)
+  assert.equal(revenue.by_method.find(m => m.method==='card').amount,1000)
+  assert.equal(revenue.outstanding[0].guest,'Photo Guest')
+  assert.equal(revenue.outstanding_total,booking.room_total-1400)
+  const payments = await call(admin,'payments_list')
+  assert.equal(payments[0].guest,'Photo Guest')
+  assert.equal(payments[0].guest_photo,'https://example.test/a.jpg')
+  await call(guest,'request_create',{id:booking.id,kind:'extra_bed',detail:'One bed'})
+  assert.equal((await call(admin,'requests_list',{staff:true}))[0].guest_photo,'https://example.test/a.jpg')
+  await assert.rejects(call(guest,'analytics_daily',{}),/permission/)
+  const analytics = await call(admin,'analytics_daily',{})
+  assert.equal(analytics.daily.at(-1).revenue,1400)
+  assert.ok(analytics.daily.at(-1).occupancy>0)
+  assert.equal(analytics.daily.at(-1).bookings,1)
+  assert.ok(analytics.by_type.some(row => row.amount>0))
+  assert.equal(analytics.status_mix.confirmed,1)
+  assert.equal((await call(admin,'analytics_daily',{branch_id:'sylhet'})).daily.at(-1).revenue,0)
+})

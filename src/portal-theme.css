@@ -1,0 +1,61 @@
+/* Inner pages (account, stays, dining, operations) share the Nestora look */
+.portal-site { background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+.portal-site > main { flex: 1; }
+.portal-site .page.shell { width: calc(100% - 5.6vw); max-width: 1500px; padding-block: calc(54 * var(--u)) calc(90 * var(--u)); min-height: 0; }
+.portal-site .page > h1 { font: 400 clamp(40px, 4.6vw, 72px)/1.05 var(--display); letter-spacing: -.02em; word-spacing: .14em; margin: 0 0 clamp(24px, 3vw, 44px); }
+.portal-site .page h2, .portal-site .panel h2 { font: 400 clamp(26px, 2.4vw, 34px)/1.12 var(--display); letter-spacing: -.01em; word-spacing: .12em; }
+.portal-site .panel h3, .portal-site .reservation h3 { font: 400 1.45rem/1.2 var(--display); letter-spacing: -.005em; word-spacing: .1em; }
+.portal-site .panel > * + * { margin-top: 14px; }
+.portal-site .panel > h3 { margin-top: 28px; }
+.portal-site .panel-grid { align-items: start; }
+.portal-site .page:has(> .auth-panel) > h1 { text-align: center; }
+.portal-site .page > .auth-panel { margin-inline: auto; width: min(100%, 520px); }
+.portal-site .panel, .portal-site .auth-panel { background: #fff; border: 0; border-radius: 30px; padding: clamp(22px, 2.6vw, 38px); box-shadow: 0 10px 40px #0000000a; }
+.portal-site .auth-panel { max-width: 520px; }
+.portal-site .panel p, .portal-site .page-description { color: #5b5a54; }
+.portal-site .panel-grid { gap: 20px; }
+.portal-site .fields { gap: 18px; margin-block: 22px 6px; }
+.portal-site .fields label, .portal-site .input-label { gap: 8px; color: #151515; font-size: .9rem; font-weight: 500; }
+.portal-site .fields :is(input, select, textarea), .portal-site .input-label :is(input, select, textarea) { border: 1px solid #e6e5df; background: #fbfbfa; color: var(--ink); border-radius: 99px; min-height: 48px; padding: .6rem 1.15rem; transition: border-color .3s, background .3s, box-shadow .3s; }
+.portal-site .fields textarea { border-radius: 22px; }
+.portal-site .fields :is(input, select, textarea):hover, .portal-site .input-label :is(input, select, textarea):hover { border-color: #cfcdc4; }
+.portal-site .fields :is(input, select, textarea):focus, .portal-site .input-label :is(input, select, textarea):focus { border-color: #111; background: #fff; outline: 0; box-shadow: 0 0 0 4px #1111110f; }
+.portal-site .fields [type=checkbox] { min-height: auto; }
+.portal-site .button { min-height: 48px; padding: .7rem 1.6rem; border-radius: 99px; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .01em; }
+.portal-site .button-primary { background: #000; color: #fff; }
+.portal-site .button-primary:hover { background: #2b2b2b; transform: translateY(-2px); box-shadow: 0 10px 22px #0002; }
+.portal-site .button-secondary, .portal-site .button-outline { background: #fff; color: #0e0e0e; border: 1px solid #d7d5cc; }
+.portal-site .button-secondary:hover, .portal-site .button-outline:hover { background: #0e0e0e; color: #fff; border-color: #0e0e0e; transform: translateY(-2px); }
+.portal-site .button:active { transform: scale(.97); }
+.portal-site .text-button { color: #0e0e0e; margin-top: 18px; font-size: .9rem; }
+.portal-site .text-button:hover { opacity: .6; }
+.portal-site .toolbar { gap: 10px; margin-block: 0 28px; }
+.portal-site .notice { background: #fbe9e5; border: 0; color: #8a2a22; border-radius: 18px; padding: 12px 18px; }
+.portal-site .notice.success { background: #e5f0e2; color: #25502a; }
+.portal-site .demo-details { margin-top: 18px; color: #5b5a54; }
+.portal-site .demo-details summary { cursor: pointer; }
+.portal-site .reservations { margin-bottom: 20px; }
+.portal-site .reservation { background: #f7f6f1; border: 0; border-radius: 22px; padding: 22px; }
+.portal-site .status { background: #e7e5da; color: #1d1d1a; font-weight: 500; }
+.portal-site .side-nav a { border-radius: 99px; padding: 9px 14px; }
+.portal-site .side-nav a:hover, .portal-site .side-nav a.current { background: #0e0e0e; color: #fff; }
+.portal-site .editor { background: #f7f6f1; border: 0; border-radius: 22px; }
+.portal-site td, .portal-site th { border-bottom-color: #e6e5df; }
+.portal-site .room-card.panel { padding: 0; overflow: hidden; }
+.portal-site .room-facilities span { background: #f1efe6; color: #3b3a35; }
+.portal-site .dining-banner { border-radius: 30px; }
+.portal-site .booking-form { background: #fff; border: 0; border-radius: 30px; box-shadow: 0 10px 40px #0000000a; padding: 14px; }
+.portal-site .booking-field + .booking-field { border-left-color: #e6e5df; }
+.portal-site .booking-field > svg:first-child { color: #0e0e0e; }
+.portal-site .booking-field strong { font: 400 1.05rem/1.2 var(--display); }
+.portal-site .search-button { border-radius: 99px; background: #000; }
+.portal-site .menu-row { border-top-color: #e6e5df; }
+.portal-site :focus-visible { outline-color: #111; }
+@media (max-width: 760px) { .portal-site .panel, .portal-site .auth-panel { border-radius: 24px; } }
+
+/* Selects: own chevron with comfortable right padding instead of the native arrow hugging the edge */
+.portal-site :is(.fields, .input-label) select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1.15rem center; background-size: 16px;
+}

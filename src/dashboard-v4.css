@@ -1,0 +1,25 @@
+/* Custom dropdown and search-field fixes. Loaded after v3. */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-trigger { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 12px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 14.5px; color: #1f2430; cursor: pointer; max-width: 220px; }
+.dropdown-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-trigger svg { color: #8a8a99; flex: none; transition: transform .22s ease; }
+.dropdown.open .dropdown-trigger svg { transform: rotate(180deg); }
+.dropdown-trigger:hover, .dropdown.open .dropdown-trigger { border-color: #c9c9dc; }
+.dropdown-trigger:focus-visible { outline: 2px solid #cfd0fd; }
+.dropdown-menu { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: 260px; max-height: 280px; overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 34px #1018282b !important; animation: pop .2s cubic-bezier(.2, .8, .2, 1) both; }
+.dropdown-menu li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; font-size: 14.5px; color: #2a2a36; cursor: pointer; white-space: nowrap; }
+.dropdown-menu li span { flex: 1; }
+.dropdown-menu li.active, .dropdown-menu li:hover { background: #f3f3fb; }
+.dropdown-menu li.on { color: var(--accent); font-weight: 600; }
+.dropdown.assign .dropdown-trigger { height: 38px; padding-left: 8px; }
+.dropdown.assign .dropdown-menu { min-width: 190px; }
+
+/* search fields wide enough for their placeholder text */
+.dash .search-field { flex: 1 1 300px; max-width: 380px; min-width: 240px; }
+.dash .search-field input { width: 100%; min-width: 0; flex: 1; }
+
+/* Profile drawer: stack the two forms */
+.dash .drawer .panel-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+.dash .drawer .panel { border: 0; padding: 0; background: transparent; }
+.dash .drawer .panel h2 { font-size: 16px; margin: 0 0 12px; }

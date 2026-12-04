@@ -1,0 +1,8 @@
+project_id = "redmere-hotels"
+
+[auth]
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = ["http://127.0.0.1:5173/account"]
+
+[db.seed]
+enabled = false
